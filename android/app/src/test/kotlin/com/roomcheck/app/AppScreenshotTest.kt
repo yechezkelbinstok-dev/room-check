@@ -166,6 +166,7 @@ class AppScreenshotTest {
     @Test
     fun oftenOut() {
         val vm = viewModel()
+        vm.setSettings { it.copy(oftenOutOpen = true) }
         val sid = vm.state.value.curSlot
         vm.setMark("p25", sid, Mark.DORM)
         vm.setMark("p6", sid, Mark.OUT)

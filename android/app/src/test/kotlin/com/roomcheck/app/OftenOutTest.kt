@@ -35,6 +35,18 @@ class OftenOutTest {
         assertEquals("ליבעראוו", logic.shortName("p25", hebrew = true))
     }
 
+    /** Shut until it is opened, so the plan has the full width; open or shut, it stays that way next launch. */
+    @Test
+    fun itStartsShutAndRemembersBeingOpened() {
+        val dir = folder.newFolder()
+        val vm = testVm(NightStore(dir))
+        assertEquals(false, vm.state.value.settings.oftenOutOpen)
+        vm.setSettings { it.copy(oftenOutOpen = true) }
+        assertEquals(true, testVm(NightStore(dir)).state.value.settings.oftenOutOpen)
+        vm.setSettings { it.copy(oftenOutOpen = false) }
+        assertEquals(false, testVm(NightStore(dir)).state.value.settings.oftenOutOpen)
+    }
+
     /** A tap in the box is a mark like any other: on him, in the round on screen, in his own room's count. */
     @Test
     fun aMarkFromTheBoxIsHisMarkInHisRoom() {

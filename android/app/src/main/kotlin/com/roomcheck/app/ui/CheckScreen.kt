@@ -176,10 +176,10 @@ private fun TopBar(vm: AppViewModel, state: UiState, locked: Boolean, onCalendar
 private fun savedText(): String = "saved" // native app: writes are synchronous to disk, always current
 
 @Composable
-private fun IconBtn(icon: androidx.compose.ui.graphics.vector.ImageVector, desc: String, small: Boolean = false, onClick: () -> Unit) {
+private fun IconBtn(icon: androidx.compose.ui.graphics.vector.ImageVector, desc: String, small: Boolean = false, on: Boolean = false, onClick: () -> Unit) {
     Box(
-        Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(Color.White)
-            .border(1.dp, RC.sep, RoundedCornerShape(10.dp)).clickable(onClick = onClick),
+        Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(if (on) RC.blueL else Color.White)
+            .border(1.dp, if (on) RC.blue else RC.sep, RoundedCornerShape(10.dp)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) { Icon(icon, desc, tint = RC.blue, modifier = Modifier.size(if (small) 16.dp else 18.dp)) }
 }
@@ -278,6 +278,11 @@ private fun StickyControls(vm: AppViewModel, state: UiState, logic: NightLogic, 
                         repeat(cols - floor.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
+            }
+            // opens and shuts the box of bochurim often out; shut, every plan has the full width
+            val open = state.settings.oftenOutOpen
+            IconBtn(Icons.Filled.People, if (open) "Hide often out" else "Show often out", on = open) {
+                vm.setSettings { it.copy(oftenOutOpen = !open) }
             }
             IconBtn(Icons.Filled.Search, "Find someone", onClick = onSearch)
             IconBtn(Icons.Filled.Visibility, "Review") { vm.setReview(true) }
@@ -395,11 +400,11 @@ private fun RoomsArea(vm: AppViewModel, state: UiState, logic: NightLogic, onOpe
     // did nothing here but push the bottom bar off the bottom of the screen, unread.
     when (state.mode) {
         RoomMode.SCROLL -> LazyColumn(Modifier.fillMaxSize()) {
-            item { OftenOutRow(vm, state, logic, onOpenPerson) }
+            if (state.settings.oftenOutOpen) item { OftenOutRow(vm, state, logic, onOpenPerson) }
             items(Roster.PLAN) { room -> RoomBlock(vm, state, logic, room, onOpenPerson) }
             item { Spacer(Modifier.height(12.dp)) }
         }
-        RoomMode.ONE -> {
+        RoomMode.ONE -> if (!state.settings.oftenOutOpen) OneRoomFull(vm, state, logic, onOpenPerson) else {
             val room = Roster.PLAN[state.room]
             Column(
                 Modifier.fillMaxSize()
@@ -442,6 +447,38 @@ private fun RoomsArea(vm: AppViewModel, state: UiState, logic: NightLogic, onOpe
                     OftenOutColumn(vm, state, logic, onOpenPerson, Modifier.width(OFTEN_W).fillMaxHeight())
                 }
             }
+        }
+    }
+}
+
+/**
+ * One room with the box of bochurim often out shut: the plan the full width, as it was before the
+ * box - its name and buttons, its presets, then the plan fitted to the height that is left.
+ */
+@Composable
+private fun OneRoomFull(vm: AppViewModel, state: UiState, logic: NightLogic, onOpenPerson: (String) -> Unit) {
+    val room = Roster.PLAN[state.room]
+    Column(
+        Modifier.fillMaxSize()
+            .pointerInput(state.room) {
+                var dragX = 0f
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        if (dragX > 55) vm.goRoom(-1) else if (dragX < -55) vm.goRoom(1)
+                        dragX = 0f
+                    }
+                ) { _, dragAmount -> dragX += dragAmount }
+            }
+    ) {
+        // weighted, so the plan gets what is left after the next/previous row rather than running
+        // past the bottom of the screen with the nav buttons
+        Column(Modifier.weight(1f).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            RoomHead(vm, state, logic, room)
+            RoomPlan(state, logic, room, onOpenPerson, vm, Modifier.weight(1f, fill = false).padding(horizontal = 12.dp))
+        }
+        Row(Modifier.padding(12.dp, 14.dp, 12.dp, 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            NavButton(Modifier.weight(1f), enabled = state.room > 0, label = if (state.room > 0) roomName(state, state.room - 1) else "", back = true) { vm.goRoom(-1) }
+            NavButton(Modifier.weight(1f), enabled = state.room < Roster.PLAN.size - 1, label = if (state.room < Roster.PLAN.size - 1) roomName(state, state.room + 1) else "", back = false) { vm.goRoom(1) }
         }
     }
 }
