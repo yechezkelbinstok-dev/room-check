@@ -155,13 +155,28 @@ object Roster {
      * PRESETS in the site's index.html.
      */
     val PRESETS: List<Preset> = listOf(
-        Preset("p26" to Mark.IN, "p25" to Mark.OUT),   // Lipkind in, Liberow out - Room 7
+        Preset("p26" to Mark.IN, "p25" to Mark.DORM),  // Lipkind in, Liberow in the dorm - Room 7
         Preset("p4" to Mark.IN, "p2" to Mark.IN)       // Pevzner and Lehr in - Room 1
     )
 
     /** The presets shown on [room]: those marking someone who sleeps in it, and no others. */
     fun presetsIn(room: Room): List<Preset> =
         PRESETS.filter { preset -> preset.marks.any { (pid, _) -> roomOf[pid]?.id == room.id } }
+
+    /**
+     * The bochurim often out of their rooms: in a box beside the plan on every room's screen, so
+     * whichever room you are standing in, each of them is one tap away. In the order asked for. The
+     * same list as OFTEN_OUT in the site's index.html.
+     */
+    val OFTEN_OUT: List<String> = listOf(
+        "p25",          // Liberow
+        "p6",           // Stolik
+        "p1", "p13",    // Shlomo and Dovid Altein
+        "p31",          // Smith
+        "p24",          // November
+        "p3",           // Piekarski
+        "p11"           // Wolfe
+    )
 
     val SLOTS = listOf("1115" to "11:15", "1130" to "11:30", "1200" to "12:00")
     val SIDS = SLOTS.map { it.first }
