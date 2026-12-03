@@ -1,0 +1,133 @@
+{
+  "title": "חלוקת הש״ס – תשפ״ז",
+  "yeshiva": "ישיבה גדולה ליובאוויטש סינסינאטי",
+  "about": [
+    "Read off the two photographed sheets. A p-id is a bochur on the roster (Roster.kt / PEOPLE in index.html), and the name beside it is the roster's own Hebrew, not the handwriting.",
+    "An x-id is someone not on the roster - held aside in heldAside below, spelled as best the handwriting reads, with sure:false where it is a guess.",
+    "Where an arrow runs down the sheet, every masechta it passes gets the same learner. The arrow from פרה was scribbled out at נדה, so it stops at מקוואות.",
+    "part is a split within a masechta, as written: a perek, or a daf range."
+  ],
+  "heldAside": {
+    "x1":  { "name": "נתן מענדל", "sure": true },
+    "x2":  { "name": "?? ??צן", "sure": false, "note": "first word unreadable; surname looks like it ends -גצן / -בצן" },
+    "x3":  { "name": "מענדל גנזבורג", "sure": false },
+    "x4":  { "name": "יעקב ה״א", "sure": false, "note": "second word unclear - possibly an abbreviation" },
+    "x5":  { "name": "ר׳ קפלן", "sure": true },
+    "x6":  { "name": "ר׳ זלמן", "sure": true },
+    "x7":  { "name": "מענדל צירבג", "sure": false },
+    "x8":  { "name": "ר׳ מענדל", "sure": true },
+    "x9":  { "name": "יהודה הרצל", "sure": false },
+    "x10": { "name": "ר׳ לויג", "sure": false, "note": "last letter could be ק or ג" },
+    "x11": { "name": "שניאור זלמן בן-ציון", "sure": false },
+    "x12": { "name": "ר׳ שוסטערמאן", "sure": true },
+    "x13": { "name": "זלמי גרש??", "sure": false, "note": "surname written like גרשג + two more letters" },
+    "x14": { "name": "ר׳ אסלר", "sure": false },
+    "x15": { "name": "ר׳ ווייץ", "sure": true },
+    "x16": { "name": "ר׳ מאריסאן", "sure": false }
+  },
+  "sedarim": [
+    {
+      "seder": "זרעים",
+      "masechtos": [
+        { "masechta": "ברכות",    "learners": [{ "id": "p3",  "name": "מנחם מענדל פיקארסקי" }] },
+        { "masechta": "פאה",      "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "דמאי",     "learners": [{ "id": "x1",  "name": "נתן מענדל" }] },
+        { "masechta": "כלאים",    "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "שביעית",   "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "תרומות",   "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "מעשרות",   "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "מעשר שני", "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "חלה",      "learners": [
+          { "id": "x2", "name": "?? ??צן",        "part": "פרק א" },
+          { "id": "x3", "name": "מענדל גנזבורג", "part": "פרק ב" },
+          { "id": "x4", "name": "יעקב ה״א",      "part": "פרק ג" }
+        ] },
+        { "masechta": "ערלה",     "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "ביכורים",  "learners": [{ "id": "p22", "name": "חיים יהושע ברענענסאן" }] }
+      ]
+    },
+    {
+      "seder": "מועד",
+      "masechtos": [
+        { "masechta": "שבת",       "learners": [{ "id": "x5",  "name": "ר׳ קפלן" }] },
+        { "masechta": "עירובין",   "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "פסחים",     "learners": [{ "id": "x6",  "name": "ר׳ זלמן" }] },
+        { "masechta": "שקלים",     "learners": [{ "id": "p3",  "name": "מנחם מענדל פיקארסקי" }] },
+        { "masechta": "יומא",      "learners": [{ "id": "p19", "name": "מנחם מענדל הלוי פלינט" }] },
+        { "masechta": "סוכה",      "learners": [{ "id": "p6",  "name": "מנחם מענדל סטאליק" }] },
+        { "masechta": "ביצה",      "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "ראש השנה",  "learners": [{ "id": "p2",  "name": "יוסף לעהר" }] },
+        { "masechta": "תענית",     "learners": [{ "id": "p5",  "name": "שלום הולצברג" }] },
+        { "masechta": "מגילה",     "learners": [{ "id": "p21", "name": "יעקב בליניצקי" }] },
+        { "masechta": "מועד קטן",  "learners": [{ "id": "p11", "name": "אשר וואלף" }] },
+        { "masechta": "חגיגה",     "learners": [{ "id": "x7",  "name": "מענדל צירבג" }] }
+      ]
+    },
+    {
+      "seder": "נשים",
+      "masechtos": [
+        { "masechta": "יבמות",   "learners": [{ "id": "x8",  "name": "ר׳ מענדל" }] },
+        { "masechta": "כתובות",  "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "נדרים",   "learners": [
+          { "id": "p15", "name": "נחום גראנער", "part": "ב – מה" },
+          { "id": "p13", "name": "דוד אלטיין",  "part": "מו – סוף" }
+        ] },
+        { "masechta": "נזיר",    "learners": [{ "id": "p4",  "name": "דובער פעוזנער" }] },
+        { "masechta": "סוטה",    "learners": [{ "id": "x9",  "name": "יהודה הרצל" }] },
+        { "masechta": "גיטין",   "learners": [{ "id": "p4",  "name": "דובער פעוזנער" }] },
+        { "masechta": "קידושין", "learners": [{ "id": "x10", "name": "ר׳ לויג" }] }
+      ]
+    },
+    {
+      "seder": "נזיקין",
+      "masechtos": [
+        { "masechta": "בבא קמא",   "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "בבא מציעא", "learners": [{ "id": "x11", "name": "שניאור זלמן בן-ציון" }] },
+        { "masechta": "בבא בתרא",  "learners": [{ "id": "p4",  "name": "דובער פעוזנער" }] },
+        { "masechta": "סנהדרין",   "learners": [
+          { "id": "p12", "name": "יעקב צפתמן",    "part": "ב – מט" },
+          { "id": "x12", "name": "ר׳ שוסטערמאן", "part": "נ – סוף" }
+        ] },
+        { "masechta": "מכות",      "learners": [{ "id": "p17", "name": "משה אליעזר באקמאן" }] },
+        { "masechta": "שבועות",    "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "עדויות",    "learners": [{ "id": "p9",  "name": "אברהם היידינגספעלד" }] },
+        { "masechta": "עבודה זרה", "learners": [{ "id": "p10", "name": "מנחם מענדל הירש" }] },
+        { "masechta": "אבות",      "learners": [{ "id": "p7",  "name": "אברהם רייצעס" }] },
+        { "masechta": "הוריות",    "learners": [] }
+      ]
+    },
+    {
+      "seder": "קדשים",
+      "masechtos": [
+        { "masechta": "זבחים",  "learners": [{ "id": "x13", "name": "זלמי גרש??" }] },
+        { "masechta": "מנחות",  "learners": [{ "id": "x13", "name": "זלמי גרש??" }] },
+        { "masechta": "חולין",  "learners": [{ "id": "p14", "name": "מנחם מענדל גאלדשטיין" }] },
+        { "masechta": "בכורות", "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "ערכין",  "learners": [{ "id": "x10", "name": "ר׳ לויג" }] },
+        { "masechta": "תמורה",  "learners": [{ "id": "x14", "name": "ר׳ אסלר" }] },
+        { "masechta": "כריתות", "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "מעילה",  "learners": [{ "id": "p8",  "name": "מנחם מענדל לוין" }] },
+        { "masechta": "קינים",  "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "תמיד",   "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "מידות",  "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] }
+      ]
+    },
+    {
+      "seder": "טהרות",
+      "masechtos": [
+        { "masechta": "כלים",     "learners": [{ "id": "p20", "name": "שלמה שוויי" }] },
+        { "masechta": "אהלות",    "learners": [{ "id": "x15", "name": "ר׳ ווייץ" }] },
+        { "masechta": "נגעים",    "learners": [{ "id": "p23", "name": "יהודה לייב גור ארי׳" }] },
+        { "masechta": "פרה",      "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "טהרות",    "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "מקוואות",  "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
+        { "masechta": "נדה",      "learners": [{ "id": "x16", "name": "ר׳ מאריסאן" }] },
+        { "masechta": "מכשירין",  "learners": [{ "id": "p18", "name": "שמואל בראוד" }] },
+        { "masechta": "זבים",     "learners": [{ "id": "p18", "name": "שמואל בראוד" }] },
+        { "masechta": "טבול יום", "learners": [{ "id": "p18", "name": "שמואל בראוד" }] },
+        { "masechta": "ידים",     "learners": [{ "id": "p18", "name": "שמואל בראוד" }] },
+        { "masechta": "עוקצין",   "learners": [{ "id": "p18", "name": "שמואל בראוד" }] }
+      ]
+    }
+  ]
+}
