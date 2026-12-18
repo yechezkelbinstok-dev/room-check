@@ -17,13 +17,13 @@
     "x7":  { "name": "מענדל צירבג", "sure": false },
     "x8":  { "name": "ר׳ מענדל", "sure": true },
     "x9":  { "name": "יהודה הרצל", "sure": false },
-    "x10": { "name": "ר׳ לויג", "sure": false, "note": "last letter could be ק or ג" },
+    "x10": { "name": "ר׳ לויק", "sure": true },
     "x11": { "name": "שניאור זלמן בן-ציון", "sure": false },
     "x12": { "name": "ר׳ שוסטערמאן", "sure": true },
     "x13": { "name": "זלמי גרש??", "sure": false, "note": "surname written like גרשג + two more letters" },
-    "x14": { "name": "ר׳ אסלר", "sure": false },
-    "x15": { "name": "ר׳ ווייץ", "sure": true },
-    "x16": { "name": "ר׳ מאריסאן", "sure": false }
+    "x14": { "name": "ר׳ אסטר", "sure": true },
+    "x15": { "name": "ר׳ ווייז", "sure": true },
+    "x16": { "name": "ר׳ מאריסאן", "sure": true }
   },
   "sedarim": [
     {
@@ -75,7 +75,7 @@
         { "masechta": "נזיר",    "learners": [{ "id": "p4",  "name": "דובער פעוזנער" }] },
         { "masechta": "סוטה",    "learners": [{ "id": "x9",  "name": "יהודה הרצל" }] },
         { "masechta": "גיטין",   "learners": [{ "id": "p4",  "name": "דובער פעוזנער" }] },
-        { "masechta": "קידושין", "learners": [{ "id": "x10", "name": "ר׳ לויג" }] }
+        { "masechta": "קידושין", "learners": [{ "id": "x10", "name": "ר׳ לויק" }] }
       ]
     },
     {
@@ -103,8 +103,8 @@
         { "masechta": "מנחות",  "learners": [{ "id": "x13", "name": "זלמי גרש??" }] },
         { "masechta": "חולין",  "learners": [{ "id": "p14", "name": "מנחם מענדל גאלדשטיין" }] },
         { "masechta": "בכורות", "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
-        { "masechta": "ערכין",  "learners": [{ "id": "x10", "name": "ר׳ לויג" }] },
-        { "masechta": "תמורה",  "learners": [{ "id": "x14", "name": "ר׳ אסלר" }] },
+        { "masechta": "ערכין",  "learners": [{ "id": "x10", "name": "ר׳ לויק" }] },
+        { "masechta": "תמורה",  "learners": [{ "id": "x14", "name": "ר׳ אסטר" }] },
         { "masechta": "כריתות", "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
         { "masechta": "מעילה",  "learners": [{ "id": "p8",  "name": "מנחם מענדל לוין" }] },
         { "masechta": "קינים",  "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
@@ -116,7 +116,7 @@
       "seder": "טהרות",
       "masechtos": [
         { "masechta": "כלים",     "learners": [{ "id": "p20", "name": "שלמה שוויי" }] },
-        { "masechta": "אהלות",    "learners": [{ "id": "x15", "name": "ר׳ ווייץ" }] },
+        { "masechta": "אהלות",    "learners": [{ "id": "x15", "name": "ר׳ ווייז" }] },
         { "masechta": "נגעים",    "learners": [{ "id": "p23", "name": "יהודה לייב גור ארי׳" }] },
         { "masechta": "פרה",      "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
         { "masechta": "טהרות",    "learners": [{ "id": "p12", "name": "יעקב צפתמן" }] },
