@@ -4,14 +4,14 @@
   "about": [
     "Read off the two photographed sheets, then corrected by hand.",
     "A p-id is a bochur on the roster (Roster.kt / PEOPLE in index.html). Names are full names as given for this list, which for some bochurim are fuller than the roster's.",
-    "An x-id is someone not on the roster, listed in notOnRoster. role is staff (ר׳) or shliach where known; anyone without a role is neither.",
+    "An x-id is someone not on the roster, listed in notOnRoster. role is staff (ר׳), shliach, or bochur (a bochur who is not in the dorm) where known.",
     "Where an arrow runs down the sheet, every masechta it passes gets the same learner. The arrow from פרה was scribbled out at נדה, so it stops at מקוואות.",
     "part is a split within a masechta, as written: a perek, or a daf range. An empty learners list is a masechta nobody has taken yet."
   ],
   "notOnRoster": {
     "x1": {"name": "נתן מענדל", "sure": true},
-    "x2": {"name": "הערשל לייב אבצן", "sure": true},
-    "x3": {"name": "מענדל בנארוש", "sure": true},
+    "x2": {"name": "הערשל לייב אבצן", "sure": true, "role": "bochur"},
+    "x3": {"name": "מענדל בנארוש", "sure": true, "role": "bochur"},
     "x4": {"name": "יעקב האי", "sure": true},
     "x5": {"name": "ר׳ יעקב קאפל קפלן", "sure": true, "role": "staff"},
     "x6": {"name": "ר׳ שניאור זלמן סימפסאן", "sure": true, "role": "staff"},
