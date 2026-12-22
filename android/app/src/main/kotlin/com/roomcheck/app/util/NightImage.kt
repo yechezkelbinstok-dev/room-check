@@ -106,19 +106,15 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
             val (cols, colW) = columns(pids.map { logic.nameOf(it, hebrew) }, cardTextW)
             return Summary(slot.label, cols, colW, tone)
         }
-        // nobody out all night but some in the dorm: the dorm section alone says it
-        val anyOut = slots.any { logic.missingAt(it.id).isNotEmpty() }
-        val anyDorm = slots.any { logic.dormAt(it.id).isNotEmpty() }
-        val missing = if (!anyOut && anyDorm) null else slots.map { slot ->
-            // nobody out, but somebody in the dorm: not "everybody there", which he wasn't
-            val none = when {
-                logic.dormAt(slot.id).isNotEmpty() -> if (hebrew) NOBODY_OUT_HE else "Nobody out"
-                else -> if (hebrew) ALL_IN_HE else "Everybody there"
-            }
-            card(slot, logic.missingAt(slot.id), red, none, green)
-        }
-        val dorm = slots.takeIf { s -> s.any { logic.dormAt(it.id).isNotEmpty() } }
-            ?.map { slot -> card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey) }
+        // Each time decides for itself: a missing card when someone was out then - or when nobody
+        // was in the dorm either, to say everybody was there or that it was not marked - and a
+        // dorm card when someone was in the dorm then. A section with no cards is left out.
+        val missing = slots.filter { logic.missingAt(it.id).isNotEmpty() || logic.dormAt(it.id).isEmpty() }
+            .map { slot -> card(slot, logic.missingAt(slot.id), red, if (hebrew) ALL_IN_HE else "Everybody there", green) }
+            .ifEmpty { null }
+        val dorm = slots.filter { logic.dormAt(it.id).isNotEmpty() }
+            .map { slot -> card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey) }
+            .ifEmpty { null }
         return Sections(missing, dorm)
     }
 
@@ -223,7 +219,6 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
     // it is still coming.
     private const val NOT_MARKED_HE = "לא סומן"            // not marked
     private const val DORM_TITLE = "בפנימיה"             // in the dorm
-    private const val NOBODY_OUT_HE = "אף אחד לא בחוץ"    // nobody out
     private const val NONE_HE = "אין"                   // none
 
     private fun summaryH(s: List<Summary>): Float = 28f + TITLE_H + cardHeight(s) + 30f

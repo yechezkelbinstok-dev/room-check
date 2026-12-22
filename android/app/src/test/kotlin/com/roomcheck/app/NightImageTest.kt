@@ -90,6 +90,21 @@ class NightImageTest {
         }
     }
 
+    /** Mixed: 11:15 has someone out and someone in the dorm, 11:30 only the dorm, 12:00 everybody there. */
+    @Test
+    fun mixedSheet() {
+        val vm = testVm(NightStore(folder.newFolder()))
+        listOf("1115", "1130", "1200").forEach { sid -> Roster.PEOPLE.forEach { vm.setMark(it.id, sid, Mark.IN) } }
+        vm.setMark("p1", "1115", Mark.OUT)
+        vm.setMark("p5", "1115", Mark.DORM)
+        vm.setMark("p7", "1130", Mark.DORM)
+        val state = vm.state.value
+        paparazzi.snapshot(name = "sheet-mixed-hebrew") {
+            val bmp = NightImage.render(vm.logic(state), state.dateKey, hebrew = true)
+            Image(bmp.asImageBitmap(), null, Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth)
+        }
+    }
+
     /** Some in the dorm but not in their rooms: amber on the sheet and under each time. */
     @Test
     fun dormSheet() {
