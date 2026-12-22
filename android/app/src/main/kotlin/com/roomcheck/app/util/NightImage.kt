@@ -85,7 +85,7 @@ private class Summary(val label: String, val cols: List<List<String>>, val colW:
 }
 
 /** The summary's sections: who was missing, then - when anyone was - who was in the dorm but not in his room. */
-private class Sections(val missing: List<Summary>, val dorm: List<Summary>?)
+private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
 
     /**
      * One card per time, each holding its own names one to a line. Run together with commas the
@@ -106,7 +106,10 @@ private class Sections(val missing: List<Summary>, val dorm: List<Summary>?)
             val (cols, colW) = columns(pids.map { logic.nameOf(it, hebrew) }, cardTextW)
             return Summary(slot.label, cols, colW, tone)
         }
-        val missing = slots.map { slot ->
+        // nobody out all night but some in the dorm: the dorm section alone says it
+        val anyOut = slots.any { logic.missingAt(it.id).isNotEmpty() }
+        val anyDorm = slots.any { logic.dormAt(it.id).isNotEmpty() }
+        val missing = if (!anyOut && anyDorm) null else slots.map { slot ->
             // nobody out, but somebody in the dorm: not "everybody there", which he wasn't
             val none = when {
                 logic.dormAt(slot.id).isNotEmpty() -> if (hebrew) NOBODY_OUT_HE else "Nobody out"
@@ -197,8 +200,8 @@ private class Sections(val missing: List<Summary>, val dorm: List<Summary>?)
 
         val d = Dir(w, rtl = hebrew)
         drawHeader(c, dateKey, d)
-        drawSummary(c, TITLE, sections.missing, HEADER_H, d)
-        sections.dorm?.let { drawSummary(c, DORM_TITLE, it, HEADER_H + summaryH(sections.missing), d) }
+        sections.missing?.let { drawSummary(c, TITLE, it, HEADER_H, d) }
+        sections.dorm?.let { drawSummary(c, DORM_TITLE, it, HEADER_H + (sections.missing?.let { m -> summaryH(m) } ?: 0f), d) }
         drawSheet(c, logic, slots, hebrew, HEADER_H + summaryH(sections), d)
         return bmp
     }
@@ -224,7 +227,7 @@ private class Sections(val missing: List<Summary>, val dorm: List<Summary>?)
     private const val NONE_HE = "אין"                   // none
 
     private fun summaryH(s: List<Summary>): Float = 28f + TITLE_H + cardHeight(s) + 30f
-    private fun summaryH(s: Sections): Float = summaryH(s.missing) + (s.dorm?.let { summaryH(it) } ?: 0f)
+    private fun summaryH(s: Sections): Float = (s.missing?.let { summaryH(it) } ?: 0f) + (s.dorm?.let { summaryH(it) } ?: 0f)
 
     private fun heightOf(sections: Sections): Float {
         val split = splitPoint()

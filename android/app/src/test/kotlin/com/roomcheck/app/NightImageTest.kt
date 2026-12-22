@@ -77,6 +77,19 @@ class NightImageTest {
         }
     }
 
+    /** Nobody out all night, some in the dorm: no missing section, the dorm one alone. */
+    @Test
+    fun dormOnlySheet() {
+        val vm = testVm(NightStore(folder.newFolder()))
+        Roster.PEOPLE.forEach { vm.setMark(it.id, "1115", Mark.IN) }
+        listOf("p5", "p7").forEach { vm.setMark(it, "1115", Mark.DORM) }
+        val state = vm.state.value
+        paparazzi.snapshot(name = "sheet-dorm-only-hebrew") {
+            val bmp = NightImage.render(vm.logic(state), state.dateKey, hebrew = true)
+            Image(bmp.asImageBitmap(), null, Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth)
+        }
+    }
+
     /** Some in the dorm but not in their rooms: amber on the sheet and under each time. */
     @Test
     fun dormSheet() {
