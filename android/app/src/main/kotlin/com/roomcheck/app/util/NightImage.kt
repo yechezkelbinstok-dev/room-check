@@ -106,13 +106,17 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
             val (cols, colW) = columns(pids.map { logic.nameOf(it, hebrew) }, cardTextW)
             return Summary(slot.label, cols, colW, tone)
         }
-        // Each time decides for itself: a missing card when someone was out then - or when nobody
-        // was in the dorm either, to say everybody was there or that it was not marked - and a
-        // dorm card when someone was in the dorm then. A section with no cards is left out.
-        val missing = slots.filter { logic.missingAt(it.id).isNotEmpty() || logic.dormAt(it.id).isEmpty() }
+        // Each time decides for itself: a missing card when someone was out then - or when it was
+        // walked with nobody out or in the dorm, to say everybody was there - and a dorm card when
+        // someone was in the dorm then. A time not marked yet goes with the missing when they have
+        // a section, else with the dorm; a section with no cards is left out.
+        fun walked(sid: String) = logic.stats(sid).started
+        fun outCard(sid: String) = logic.missingAt(sid).isNotEmpty() || (walked(sid) && logic.dormAt(sid).isEmpty())
+        val hasMissing = slots.any { outCard(it.id) } || slots.none { logic.dormAt(it.id).isNotEmpty() }
+        val missing = slots.filter { outCard(it.id) || (hasMissing && !walked(it.id)) }
             .map { slot -> card(slot, logic.missingAt(slot.id), red, if (hebrew) ALL_IN_HE else "Everybody there", green) }
             .ifEmpty { null }
-        val dorm = slots.filter { logic.dormAt(it.id).isNotEmpty() }
+        val dorm = slots.filter { logic.dormAt(it.id).isNotEmpty() || (!hasMissing && !walked(it.id)) }
             .map { slot -> card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey) }
             .ifEmpty { null }
         return Sections(missing, dorm)
