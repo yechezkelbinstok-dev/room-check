@@ -107,21 +107,17 @@ private class Sections(val missing: List<Summary?>?, val dorm: List<Summary?>?)
             val (cols, colW) = columns(pids.map { logic.nameOf(it, hebrew) }, cardTextW)
             return Summary(slot.label, cols, colW, tone)
         }
-        // Each time decides for itself: a missing card when someone was out then - or when it was
-        // walked with nobody out or in the dorm, to say everybody was there - and a dorm card when
-        // someone was in the dorm then. A time not marked yet goes with the missing when they have
-        // a section, else with the dorm; a section with no cards is left out.
-        fun walked(sid: String) = logic.stats(sid).started
-        fun outCard(sid: String) = logic.missingAt(sid).isNotEmpty() || (walked(sid) && logic.dormAt(sid).isEmpty())
-        val hasMissing = slots.any { outCard(it.id) } || slots.none { logic.dormAt(it.id).isNotEmpty() }
-        val missing = slots.map { slot ->
-            if (outCard(slot.id) || (hasMissing && !walked(slot.id)))
-                card(slot, logic.missingAt(slot.id), red, if (hebrew) ALL_IN_HE else "Everybody there", green) else null
-        }.takeIf { it.any { c -> c != null } }
-        val dorm = slots.map { slot ->
-            if (logic.dormAt(slot.id).isNotEmpty() || (!hasMissing && !walked(slot.id)))
-                card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey) else null
-        }.takeIf { it.any { c -> c != null } }
+        // A section has a card for every time, or is left out: the missing when nobody was out all
+        // night but some were in the dorm, the dorm when nobody was in it. A time with nobody out
+        // says everybody was there, whoever was in the dorm.
+        val anyOut = slots.any { logic.missingAt(it.id).isNotEmpty() }
+        val anyDorm = slots.any { logic.dormAt(it.id).isNotEmpty() }
+        val missing = if (!anyOut && anyDorm) null else slots.map { slot ->
+            card(slot, logic.missingAt(slot.id), red, if (hebrew) ALL_IN_HE else "Everybody there", green)
+        }
+        val dorm = if (!anyDorm) null else slots.map { slot ->
+            card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey)
+        }
         return Sections(missing, dorm)
     }
 
