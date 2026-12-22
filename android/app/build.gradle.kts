@@ -15,8 +15,8 @@ android {
         applicationId = "com.roomcheck.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 63
-        versionName = "1.19.8"
+        versionCode = 64
+        versionName = "1.19.9"
     }
 
     signingConfigs {

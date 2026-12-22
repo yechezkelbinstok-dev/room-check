@@ -85,7 +85,8 @@ private class Summary(val label: String, val cols: List<List<String>>, val colW:
 }
 
 /** The summary's sections: who was missing, then - when anyone was - who was in the dorm but not in his room. */
-private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
+/** A section's cards, one place per time - null where that time has no card here, so every time keeps its column. */
+private class Sections(val missing: List<Summary?>?, val dorm: List<Summary?>?)
 
     /**
      * One card per time, each holding its own names one to a line. Run together with commas the
@@ -113,12 +114,14 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
         fun walked(sid: String) = logic.stats(sid).started
         fun outCard(sid: String) = logic.missingAt(sid).isNotEmpty() || (walked(sid) && logic.dormAt(sid).isEmpty())
         val hasMissing = slots.any { outCard(it.id) } || slots.none { logic.dormAt(it.id).isNotEmpty() }
-        val missing = slots.filter { outCard(it.id) || (hasMissing && !walked(it.id)) }
-            .map { slot -> card(slot, logic.missingAt(slot.id), red, if (hebrew) ALL_IN_HE else "Everybody there", green) }
-            .ifEmpty { null }
-        val dorm = slots.filter { logic.dormAt(it.id).isNotEmpty() || (!hasMissing && !walked(it.id)) }
-            .map { slot -> card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey) }
-            .ifEmpty { null }
+        val missing = slots.map { slot ->
+            if (outCard(slot.id) || (hasMissing && !walked(slot.id)))
+                card(slot, logic.missingAt(slot.id), red, if (hebrew) ALL_IN_HE else "Everybody there", green) else null
+        }.takeIf { it.any { c -> c != null } }
+        val dorm = slots.map { slot ->
+            if (logic.dormAt(slot.id).isNotEmpty() || (!hasMissing && !walked(slot.id)))
+                card(slot, logic.dormAt(slot.id), amber, if (hebrew) NONE_HE else "None", grey) else null
+        }.takeIf { it.any { c -> c != null } }
         return Sections(missing, dorm)
     }
 
@@ -155,8 +158,8 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
 
     /** One card per time on the sheet - which is not always three, so it cannot be divided by 3. */
     private fun cardWidth(w: Float, n: Int) = (w - 2 * PAD - (n - 1) * CARD_GAP) / n
-    private fun cardHeight(cards: List<Summary>) =
-        CARD_HEAD + cards.maxOf { it.rows } * LINE_H + CARD_PAD
+    private fun cardHeight(cards: List<Summary?>) =
+        CARD_HEAD + cards.filterNotNull().maxOf { it.rows } * LINE_H + CARD_PAD
 
     private fun peopleIn(room: Room) = room.beds.sumOf { it.slots.size }
     private fun blockH(room: Room) = ROOM_HEAD_H + peopleIn(room) * ROW_H
@@ -225,7 +228,7 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
     private const val DORM_TITLE = "בפנימיה"             // in the dorm
     private const val NONE_HE = "אין"                   // none
 
-    private fun summaryH(s: List<Summary>): Float = 28f + TITLE_H + cardHeight(s) + 30f
+    private fun summaryH(s: List<Summary?>): Float = 28f + TITLE_H + cardHeight(s) + 30f
     private fun summaryH(s: Sections): Float = (s.missing?.let { summaryH(it) } ?: 0f) + (s.dorm?.let { summaryH(it) } ?: 0f)
 
     private fun heightOf(sections: Sections): Float {
@@ -262,7 +265,7 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
      * Who was missing, at the top, so it answers the question before anything is opened - and
      * under it, as a section of its own headed [title], who was in the dorm but not in his room.
      */
-    private fun drawSummary(c: Canvas, title: String, summaries: List<Summary>, startY: Float, d: Dir) {
+    private fun drawSummary(c: Canvas, title: String, summaries: List<Summary?>, startY: Float, d: Dir) {
         var y = startY + 28f
         c.drawText(title, d.p(PAD), y + 46f, d.align(paint(50f, ink, bold = true)))
         y += TITLE_H
@@ -272,6 +275,7 @@ private class Sections(val missing: List<Summary>?, val dorm: List<Summary>?)
         val cardW = cardWidth(d.w, summaries.size)
         val cardH = cardHeight(summaries)
         summaries.forEachIndexed { i, s ->
+            if (s == null) return@forEachIndexed
             val x = PAD + i * (cardW + CARD_GAP)
             val left = d.box(x, cardW)
             c.drawRoundRect(
